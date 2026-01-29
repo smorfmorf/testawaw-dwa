@@ -78,6 +78,7 @@
 import React from "react";
 import { useGetPostsQuery, useAddPostMutation, useGetPostQuery } from "./api";
 import { PostDetail } from "./PostDetail";
+import { Link } from "react-router-dom";
 
 // Форма добавления
 const AddPostForm = () => {
@@ -134,7 +135,9 @@ export const App = () => {
 
       <h2>Детали последних 3 постов</h2>
       {recentPostIds.map((id) => (
-        <PostDetail key={id} id={id} />
+        <Link to={`/posts/${id}`}>
+          <PostDetail key={id} idx={id} />
+        </Link>
       ))}
     </div>
   );
